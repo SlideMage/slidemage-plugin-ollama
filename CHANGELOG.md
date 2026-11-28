@@ -5,3 +5,5 @@ v1.0.0 (2026-10-29, first release): Local AI models through Ollama, as a plugin,
 v1.0.1 (2026-10-29, website icon): The plugin has its own icon on the SlideMage website and in the plugin list, a stylized llama head with an AI sparkle; the plugin itself is unchanged.
 
 v1.0.2 (2026-11-01, update progress): Updating or deleting an Ollama model in Settings shows a progress bar and the current step, with the model number when several are selected, and keeps reporting in the main window status line if Settings was closed meanwhile; the progress used to reach only the debug log.
+
+v1.0.3 (2026-11-29, SlideMage 1.0): The plugin now states the SlideMage it needs as ">=1.0", in the current numbering, instead of the numbering from before SlideMage v0.11.0; SlideMage from v1.0.1 on reads that old form as the version it names and would turn the plugin off. Nothing else changes.
