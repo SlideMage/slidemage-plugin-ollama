@@ -17,7 +17,7 @@ jobs:
       # switch to the release tag (@v9.1.0) once it is released.
       # Qt's widget tests need these system libraries, which the runner image lacks.
       - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
-      - run: pip install pytest PySide6 "git+https://github.com/SlideMage/SlideMage.git@develop"
+      - run: pip install pytest PySide6 "git+https://github.com/SlideMage/SlideMage.git@main"
       - run: python -m pytest -q
         env:
           QT_QPA_PLATFORM: offscreen
