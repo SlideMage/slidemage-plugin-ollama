@@ -1,0 +1,38 @@
+%% Included in decks: slidemage-manual
+%%
+
+% Ollama plugin, manual slide 3 of 3 (draft, 2026-12-06): updating and deleting models, remote servers, proxies,
+% and what to do when Ollama is not reachable.
+\setSlideVersion{1-0-0+}
+\begin{standardframe}{Managing Ollama models}
+	\small
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.49\linewidth}
+			\shrinklists{1}
+			\textbf{In \emph{Settings} $\rightarrow$ \emph{AI}, section \emph{Ollama}}
+			\begin{itemize}
+				\item Select one or more models in \emph{Installed models}
+				\item \emph{Update selected\ldots}: pulls the latest weights (GBs, cannot be cancelled); a model
+				      made with \SMCode{ollama create} is relinked to its new base
+				\item \emph{Delete selected\ldots}: removes the files for good; files another model uses stay
+				\item One Ollama job at a time: while AI work runs, an update or a delete is refused, and the other
+				      way round
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.47\linewidth}
+			\shrinklists{1}
+			\textbf{A server on another machine}
+			\begin{itemize}
+				\item It gets your prompts, slides and answers
+				\item The \SMCode{*\_PROXY} variables are honoured; an HTTP proxy can read requests to an
+				      \SMCode{http://} server
+			\end{itemize}
+			\textbf{``Ollama is not reachable''}
+			\begin{itemize}
+				\item Start Ollama, then \emph{Refresh}; check the address
+				\item \SMCode{ollama list} shows the pulled models
+				\item \emph{Help} $\rightarrow$ \emph{Debug} $\rightarrow$ \emph{Open log folder}
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{standardframe}

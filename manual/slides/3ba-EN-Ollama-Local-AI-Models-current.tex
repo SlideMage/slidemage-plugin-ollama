@@ -1,0 +1,35 @@
+%% Included in decks: slidemage-manual
+%%
+
+% Ollama plugin, manual slide 1 of 3 (draft, 2026-12-06): what the plugin adds and what stays on the computer.
+% Synced into a project's manual (Part C, "Your plugins") while the plugin is installed; see SlideMage's
+% docs/plans/extension-manual-slides.md. Id block 3b is provisional until reserved in the catalogue.
+\setSlideVersion{1-0-0+}
+\begin{standardframe}{Ollama: AI models on your own computer}
+	\small
+	The \emph{Ollama} plugin runs SlideMage's AI features on a model installed through
+	\emph{Ollama} (\SMCode{ollama.com}) instead of a cloud service.
+	\par\medskip
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.49\linewidth}
+			\shrinklists{1}
+			\textbf{What it adds}
+			\begin{itemize}
+				\item A choice of local models for every AI task: image descriptions, slide drafts, translations,
+				      syntax fixes and the AI chat
+				\item The \emph{Ollama} section in \emph{Settings} $\rightarrow$ \emph{AI}: the server's address
+				      and the models installed there, which you can update or delete
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.47\linewidth}
+			\shrinklists{1}
+			\textbf{What stays on your computer}
+			\begin{itemize}
+				\item With the server on this computer (the default), prompts, slides and answers never leave it
+				\item The plugin talks only to the address you set
+				\item No account, no API key, no cost per request
+			\end{itemize}
+			\textbf{You need} Ollama running and at least one model pulled
+		\end{column}
+	\end{columns}
+\end{standardframe}
