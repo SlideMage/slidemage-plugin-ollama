@@ -12,7 +12,7 @@ import pytest
 
 from ollama.provider import OllamaProvider
 from slidemage.plugin_api import (
-    AssistantMessage, Cancelled, ProviderError, ToolCall, ToolResult, ToolResultsMessage, ToolSpec, UserMessage,
+    AssistantMessage, Cancelled as Canceled, ProviderError, ToolCall, ToolResult, ToolResultsMessage, ToolSpec, UserMessage,  # american-english: allow (name kept by SlideMage releases before the American spelling)
 )
 from fake_http import ollama_ndjson
 
@@ -90,7 +90,7 @@ def test_abort_ends_a_running_request(server):
     provider.abort()
     thread.join(5)
     assert not thread.is_alive()
-    assert isinstance(outcome[0], Cancelled)
+    assert isinstance(outcome[0], Canceled)
 
 
 def test_the_socket_is_known_before_the_body_goes_out_and_a_reset_is_not_unreachable(monkeypatch):

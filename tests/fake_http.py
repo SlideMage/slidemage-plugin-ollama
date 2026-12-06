@@ -237,7 +237,7 @@ class Server:
 
         Only this server's synthetic address connects; all others are refused.
         HTTP encoding and streaming still use the stdlib client/server. Shutdown
-        wakes the reader for abort tests; this mode does not test OS socket behaviour.
+        wakes the reader for abort tests; this mode does not test OS socket behavior.
         """
         connection = http.client.HTTPConnection(parts.hostname, parts.port, timeout=timeout)
 

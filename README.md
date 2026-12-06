@@ -13,7 +13,7 @@ address and the models installed there, and updates or deletes them.
 **Privacy.** When the server is on this computer, nothing leaves the computer: the prompts, the slides and the
 answers stay between SlideMage and Ollama. The plugin contacts only the server address you set, and only for the
 requests of the features above and the model list. If you point it at another machine, that machine gets the same
-requests. For remote servers the plugin honours `HTTP_PROXY` or `HTTPS_PROXY` and `NO_PROXY` (including
+requests. For remote servers the plugin honors `HTTP_PROXY` or `HTTPS_PROXY` and `NO_PROXY` (including
 lowercase forms and `ALL_PROXY`); proxy URLs must use `http://`. HTTPS uses a CONNECT tunnel. Loopback addresses
 and `localhost` always connect directly. An HTTP proxy can see requests sent to a remote HTTP server.
 
@@ -29,7 +29,7 @@ discovery. See [the handover](docs/Handover.md) before installing or releasing t
 The plugin follows the [SlideMage plugin template](https://github.com/stpalan/slidemage-plugin-template) and the
 [plugin conventions](https://slidemage.org/plugins/submit/).
 
-`python build.py --check` checks the plugin against the catalogue's conventions: `plugin.toml`, the package and
+`python build.py --check` checks the plugin against the catalog's conventions: `plugin.toml`, the package and
 its `activate(host)`, the imports, no compiled files, and a `CHANGELOG.md` entry for the version. The **Check**
 workflow runs it on every push.
 
@@ -54,7 +54,7 @@ commands and limitations.
 
 A published version never changes: never replace or delete its asset; a fix is a new version.
 
-## Licence
+## License
 
 GPL-3.0-or-later, see `LICENSE`. The plugin comes with no warranty: to the extent permitted by applicable law, it is
 provided "as is", without warranty of any kind, and the copyright holders are not liable for any damage arising from
