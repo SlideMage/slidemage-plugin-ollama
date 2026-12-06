@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Stefan Palan
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the plugin against the catalogue's conventions, then build dist/<id>-<version>.smplugin and its .sha256.
+"""Check the plugin against the catalog's conventions, then build dist/<id>-<version>.smplugin and its .sha256.
 
     python build.py              check, then build
     python build.py --check      check only

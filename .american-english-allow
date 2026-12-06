@@ -1,0 +1,5 @@
+# British spellings that stay, each with its reason (tools/check_american_english.py explains the format).
+# The checker lists the British spellings it looks for.
+tools/check_american_english.py
+# Legal text, left as written.
+LICENSE*

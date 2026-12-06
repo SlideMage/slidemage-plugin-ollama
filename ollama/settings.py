@@ -218,7 +218,7 @@ class OllamaTab(QObject):
             self.page, "Update Ollama model" + ("s" if len(models) > 1 else ""),
             f"Update {detail} to the latest version?\n\n"
             "This re-downloads the underlying weights (can be several GB per model and take a while) and "
-            "cannot be cancelled once started.")
+            "cannot be canceled once started.")
         if confirm != QMessageBox.StandardButton.Yes:
             return
         lease = self.host.acquire_route_task(

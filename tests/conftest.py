@@ -12,7 +12,7 @@ def server(monkeypatch):
     try:
         srv = Server()
     except PermissionError:
-        # Keep exercising HTTP serialization and abort signalling when the
+        # Keep exercising HTTP serialization and abort signaling when the
         # runner forbids sockets. Normal CI still tests real loopback TCP.
         from ollama.http import HttpProvider
 

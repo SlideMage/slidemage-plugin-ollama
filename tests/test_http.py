@@ -15,7 +15,7 @@ import pytest
 from fake_http import ConnectProxy, StallingServer
 from ollama.http import _shutdown_socket
 from ollama.provider import OllamaProvider
-from slidemage.plugin_api import Cancelled, ProviderError
+from slidemage.plugin_api import Cancelled as Canceled, ProviderError  # american-english: allow (name kept by SlideMage releases before the American spelling)
 
 def test_abort_interrupts_tcp_connect_polling(monkeypatch):
     p = OllamaProvider("m")
@@ -64,7 +64,7 @@ def test_abort_interrupts_tcp_connect_polling(monkeypatch):
         p.abort()
         worker.join(1)
         assert not worker.is_alive() and time.monotonic() - started < 1
-        assert len(outcome) == 1 and isinstance(outcome[0], Cancelled)
+        assert len(outcome) == 1 and isinstance(outcome[0], Canceled)
         assert closed.is_set() and p._sock is None
     finally:
         p.abort()
@@ -261,7 +261,7 @@ def test_abort_ends_stalled_connection_setup(monkeypatch, stage):
         p.abort()
         worker.join(1)
         assert not worker.is_alive() and time.monotonic() - started < 1
-        assert len(outcome) == 1 and isinstance(outcome[0], Cancelled)
+        assert len(outcome) == 1 and isinstance(outcome[0], Canceled)
     finally:
         p.abort()
         stalled.close()
@@ -307,7 +307,7 @@ def test_abort_ends_a_pending_tcp_connect(monkeypatch):
         p.abort()
         worker.join(1)
         assert not worker.is_alive() and time.monotonic() - started < 1
-        assert len(outcome) == 1 and isinstance(outcome[0], Cancelled)
+        assert len(outcome) == 1 and isinstance(outcome[0], Canceled)
     finally:
         p.abort()
         worker.join(2)
@@ -367,7 +367,7 @@ def test_abort_reaches_the_tls_socket_before_the_handshake(monkeypatch):
         assert entered.wait(2)
         p.abort()
         worker.join(1)
-        assert not worker.is_alive() and len(outcome) == 1 and isinstance(outcome[0], Cancelled)
+        assert not worker.is_alive() and len(outcome) == 1 and isinstance(outcome[0], Canceled)
         assert p._sock is None
     finally:
         p.abort()

@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from contextlib import contextmanager
 from typing import ClassVar
-from slidemage.plugin_api import Cancelled, ProviderError
+from slidemage.plugin_api import Cancelled as Canceled, ProviderError  # american-english: allow (name kept by SlideMage releases before the American spelling)
 
 class HttpProvider:
     """The abortable JSON-over-HTTP plumbing both providers share."""
@@ -26,7 +26,7 @@ class HttpProvider:
 
     def __init__(self) -> None:
         self._sock: socket.socket | None = None     # of the running request, for abort()
-        self._cancelled = False
+        self._canceled = False
         self._sock_lock = threading.Lock()
 
     # Local copy of SlideMage's AI transport (PR #20); plugin_api does not export it.
@@ -63,13 +63,13 @@ class HttpProvider:
             conn._ollama_proxy_authorization = authorization
         return conn
 
-    def _check_cancelled(self) -> None:
-        if self._cancelled:
-            raise Cancelled("Aborted.")
+    def _check_canceled(self) -> None:
+        if self._canceled:
+            raise Canceled("Aborted.")
 
     def _publish_socket(self, sock: socket.socket) -> None:
         with self._sock_lock:
-            self._check_cancelled()
+            self._check_canceled()
             self._sock = sock
 
     def _create_socket(self, address: tuple[str, int], timeout: float,
@@ -81,7 +81,7 @@ class HttpProvider:
         """
         last_error = None
         for family, kind, proto, _, target in socket.getaddrinfo(*address, type=socket.SOCK_STREAM):
-            self._check_cancelled()
+            self._check_canceled()
             sock = None
             connected = False
             try:
@@ -95,7 +95,7 @@ class HttpProvider:
                 if error not in (0, errno.EINPROGRESS, errno.EWOULDBLOCK, errno.EALREADY, errno.EINTR):
                     raise OSError(error, os.strerror(error))
                 while error:
-                    self._check_cancelled()
+                    self._check_canceled()
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise TimeoutError("timed out")
@@ -104,16 +104,16 @@ class HttpProvider:
                         error = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
                         if error:
                             raise OSError(error, os.strerror(error))
-                self._check_cancelled()
+                self._check_canceled()
                 sock.settimeout(timeout)
                 connected = True
                 return sock
             except OSError as exc:
-                self._check_cancelled()
+                self._check_canceled()
                 last_error = exc
             except ValueError:
                 # abort() can detach the Windows handle just before select().
-                self._check_cancelled()
+                self._check_canceled()
                 raise
             finally:
                 if sock is not None and not connected:
@@ -121,18 +121,18 @@ class HttpProvider:
                         if self._sock is sock:
                             self._sock = None
                         sock.close()
-        self._check_cancelled()
+        self._check_canceled()
         raise last_error or OSError("getaddrinfo returned no addresses")
 
     def _connect(self, conn: http.client.HTTPConnection) -> None:
         """Open TCP, optional CONNECT, then TLS, keeping abort's socket current."""
-        self._check_cancelled()
+        self._check_canceled()
         conn._create_connection = self._create_socket
         if isinstance(conn, http.client.HTTPSConnection):
             # HTTPConnection.connect performs CONNECT on the published raw socket.
             http.client.HTTPConnection.connect(conn)
             with self._sock_lock:
-                self._check_cancelled()
+                self._check_canceled()
                 # wrap_socket transfers the fd: publish the SSLSocket before the
                 # blocking handshake, and keep abort from closing the old owner.
                 conn.sock = conn._context.wrap_socket(
@@ -154,8 +154,8 @@ class HttpProvider:
         conn = self._connection(parts, timeout)
         connected = False
         try:
-            if self._cancelled:
-                raise Cancelled("Aborted.")
+            if self._canceled:
+                raise Canceled("Aborted.")
             self._connect(conn)
             connected = True
             body = None if payload is None else json.dumps(payload).encode("utf-8")
@@ -171,8 +171,8 @@ class HttpProvider:
             conn.request(method, path, body=body, headers=headers)
             yield conn.getresponse()
         except (OSError, http.client.HTTPException) as exc:
-            if self._cancelled:
-                raise Cancelled("Aborted.") from exc
+            if self._canceled:
+                raise Canceled("Aborted.") from exc
             if not connected and isinstance(exc, (ConnectionError, socket.gaierror)):
                 raise ProviderError(f"{self.service} unreachable: {exc}") from exc
             if isinstance(exc, (ConnectionError, http.client.RemoteDisconnected)):
@@ -201,7 +201,7 @@ class HttpProvider:
 
     def abort(self) -> None:
         with self._sock_lock:
-            self._cancelled = True
+            self._canceled = True
             _shutdown_socket(self._sock)
 
 

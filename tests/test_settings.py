@@ -116,7 +116,7 @@ def test_busy_slot_prevents_administration(tab, monkeypatch, operation):
 
 
 @pytest.mark.parametrize("operation", ["delete", "update"])
-def test_cancelled_confirmation_leaves_no_slot(tab, monkeypatch, operation):
+def test_canceled_confirmation_leaves_no_slot(tab, monkeypatch, operation):
     from PySide6.QtWidgets import QMessageBox
 
     monkeypatch.setattr(QMessageBox, "question", lambda *_a: QMessageBox.StandardButton.No)

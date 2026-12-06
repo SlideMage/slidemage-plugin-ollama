@@ -23,7 +23,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from slidemage.plugin_api import (
-    AgentMessage, AssistantMessage, Cancelled, ChatReply, Host, RouteContext,
+    AgentMessage, AssistantMessage, Cancelled as Canceled, ChatReply, Host, RouteContext,  # american-english: allow (name kept by SlideMage releases before the American spelling)
     ProviderError, ToolCall, ToolResultsMessage, ToolSpec,
 )
 
@@ -154,8 +154,8 @@ class OllamaProvider(HttpProvider):
             if response.status != 200:
                 raise ProviderError(self._chat_error(error_detail(response.read()), response.status))
             for line in response:
-                if self._cancelled:
-                    raise Cancelled("Aborted.")
+                if self._canceled:
+                    raise Canceled("Aborted.")
                 if not line.strip():
                     continue
                 try:
@@ -175,8 +175,8 @@ class OllamaProvider(HttpProvider):
                 if chunk.get("done"):
                     last = chunk
                     break
-        if self._cancelled:
-            raise Cancelled("Aborted.")
+        if self._canceled:
+            raise Canceled("Aborted.")
         if not last:
             raise ProviderError("Ollama ended the answer early (the model may have crashed or run out of memory).")
         return AssistantMessage(
