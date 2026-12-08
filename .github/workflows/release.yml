@@ -27,3 +27,18 @@ jobs:
           id=$(python -c 'import tomllib; print(tomllib.load(open("plugin.toml", "rb"))["id"])')
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md \
             "dist/$id-$version.smplugin" "dist/$id-$version.smplugin.sha256"
+      - name: Ask the website to rebuild its catalog
+        # SlideMage offers the new version once slidemage.org/plugins/index.json lists it. The website rebuilds that
+        # list from the releases on a schedule GitHub runs only every few hours, so ask for a rebuild now. Needs the
+        # SlideMage organization secret WEBSITE_DISPATCH_TOKEN (the token SlideMage's own release uses to tell the website); without
+        # it the release stands and the schedule picks it up later.
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No WEBSITE_DISPATCH_TOKEN: the catalog picks up $GITHUB_REF_NAME at its next scheduled run."
+            exit 0
+          fi
+          gh api repos/SlideMage/slidemage-website/dispatches -f event_type=release-published \
+            -f "client_payload[repository]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$GITHUB_REF_NAME" \
+            || echo "::warning::The catalog rebuild could not be requested; it picks up $GITHUB_REF_NAME later."
