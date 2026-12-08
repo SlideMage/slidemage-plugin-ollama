@@ -30,13 +30,13 @@ jobs:
       - name: Ask the website to rebuild its catalog
         # SlideMage offers the new version once slidemage.org/plugins/index.json lists it. The website rebuilds that
         # list from the releases on a schedule GitHub runs only every few hours, so ask for a rebuild now. Needs the
-        # SlideMage organization secret CATALOG_DISPATCH_TOKEN (a token that may write to slidemage-website); without
+        # SlideMage organization secret WEBSITE_DISPATCH_TOKEN (the token SlideMage's own release uses to tell the website); without
         # it the release stands and the schedule picks it up later.
         env:
-          GH_TOKEN: ${{ secrets.CATALOG_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::notice::No CATALOG_DISPATCH_TOKEN: the catalog picks up $GITHUB_REF_NAME at its next scheduled run."
+            echo "::notice::No WEBSITE_DISPATCH_TOKEN: the catalog picks up $GITHUB_REF_NAME at its next scheduled run."
             exit 0
           fi
           gh api repos/SlideMage/slidemage-website/dispatches -f event_type=release-published \
