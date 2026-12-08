@@ -37,6 +37,7 @@ SNIPPET_RE = re.compile(r"^([0-9a-z]{3})-[0-9]+\.tex$")
 MEDIA_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg", ".svg"}
 GENERATED_RE = re.compile(r"^(frames-[a-z0-9_]+\.pdf|colors-[a-z0-9_]+\.tex|sample\.pdf|failed\.tex)$")
 CURRENT = "-current.tex"
+CHANGED_VERSION_RE = re.compile(r"\\setSlideVersion\{\d+-\d+-\d+\+\}")
 
 
 def package_dir(meta):
@@ -91,6 +92,11 @@ def check_manual(meta):
         elif parts[0] == "slides":
             if len(parts) != 2 or not path.name.endswith(CURRENT) or path.name.split("-", 1)[0] not in ids:
                 problems.append(f"{rel}: a manual slide is {MANUAL}/slides/<id>-<LANG>-<Title>{CURRENT} with a listed id")
+            elif CHANGED_VERSION_RE.search(path.read_text(encoding="utf-8")):
+                # The manual is read-only: a "+" ("changed since this version") shows the slide as edited in the
+                # user's project, with an Update version offer no one can act on.
+                problems.append(f"{rel}: its \\setSlideVersion line ends in \"+\"; a manual slide ships as a version "
+                                "(\\setSlideVersion{1-0-0}, no \"+\")")
             present.add(path.name)
         elif parts[0] == "snippets":
             match = SNIPPET_RE.match(path.name)
